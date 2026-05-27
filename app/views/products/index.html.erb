@@ -1,0 +1,30 @@
+<h1>Bloom Bouquet</h1>
+
+<h2>Flower Collection</h2>
+
+<% @products.each do |product| %>
+
+    <div style="border:1px solid gray;
+                padding:10px;
+                margin:10px;">
+
+        <h3>
+            <%= link_to product.name, product %>
+        </h3>
+
+        <p>
+            <strong>Category:</strong>
+            <%= product.category.name %>
+        </p>
+
+        <p>
+            <strong>Price:</strong>
+            $<%= product.price %>
+        </p>
+
+        <img src="<%= product.image_url %>"
+             width="200">
+
+    </div>
+
+<% end %>
