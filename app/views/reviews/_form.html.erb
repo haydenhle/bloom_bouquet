@@ -1,0 +1,21 @@
+<%= form_with model: [@product, @review] do |form| %>
+
+    <p>
+        <%= form.label :rating %><br>
+
+        <%= form.number_field :rating,
+                              min: 1,
+                              max: 5 %>
+    </p>
+
+    <p>
+        <%= form.label :comment %><br>
+
+        <%= form.text_area :comment %>
+    </p>
+
+    <p>
+        <%= form.submit %>
+    </p>
+
+<% end %>

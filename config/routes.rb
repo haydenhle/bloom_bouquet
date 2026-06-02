@@ -10,7 +10,13 @@ Rails.application.routes.draw do
 
     delete "/logout", to: "sessions#destroy"
 
-    resources :products
+    resources :products do
+        resources :reviews
+    end
+
     resources :categories
+
+    resources :favorites,
+          only: [:index, :create, :destroy]
 
 end

@@ -1,29 +1,111 @@
-<h1>Bloom Bouquet</h1>
+<h1>Bloom Bouquet 🌸</h1>
+
+<p style="text-align:center;
+          color:#7a284b;">
+    Beautiful flowers for every occasion
+</p>
+
+<p style="text-align:center;">
+    <%= link_to "Add New Flower",
+                new_product_path %>
+</p>
+
+<h2>Search Flowers</h2>
+
+<%= form_with url: products_path,
+              method: :get,
+              local: true do |form| %>
+
+    <div style="text-align:center;">
+
+        <p>
+            <%= form.label :q, "Flower Name" %><br>
+
+            <%= form.text_field :q,
+                                value: params[:q] %>
+        </p>
+
+        <p>
+            <%= form.label :category_id, "Category" %><br>
+
+            <%= form.select(
+                    :category_id,
+                    options_from_collection_for_select(
+                        @categories,
+                        :id,
+                        :name,
+                        params[:category_id]
+                    ),
+                    { include_blank: "All Categories" }
+                ) %>
+        </p>
+
+        <%= form.submit "Search" %>
+
+    </div>
+
+<% end %>
+
+<hr>
 
 <h2>Flower Collection</h2>
 
-<% @products.each do |product| %>
+<% if @products.empty? %>
 
-    <div style="border:1px solid gray;
-                padding:10px;
-                margin:10px;">
+    <p style="text-align:center;">
+        No flowers found.
+    </p>
 
-        <h3>
-            <%= link_to product.name, product %>
-        </h3>
+<% else %>
 
-        <p>
-            <strong>Category:</strong>
-            <%= product.category.name %>
-        </p>
+    <div class="product-grid">
 
-        <p>
-            <strong>Price:</strong>
-            $<%= product.price %>
-        </p>
+        <% @products.each do |product| %>
 
-        <img src="<%= product.image_url %>"
-             width="200">
+            <div class="product-card">
+
+                <h3>
+                    <%= link_to product.name, product %>
+                </h3>
+
+                <img src="<%= product.image_url %>">
+
+                <p>
+                    <strong>Category:</strong>
+                    <%= product.category.name %>
+                </p>
+
+                <p>
+                    <strong>Price:</strong>
+                    $<%= product.price %>
+                </p>
+
+                <% if product.reviews.any? %>
+
+                    <p>
+                        ⭐
+                        <%= product.reviews.average(:rating).round(1) %>/5
+                    </p>
+
+                <% else %>
+
+                    <p>
+                        No reviews yet
+                    </p>
+
+                <% end %>
+
+                <%= link_to "View",
+                            product %>
+
+                |
+
+                <%= link_to "Edit",
+                            edit_product_path(product) %>
+
+            </div>
+
+        <% end %>
 
     </div>
 

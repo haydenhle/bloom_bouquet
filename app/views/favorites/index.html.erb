@@ -1,0 +1,36 @@
+<h1>My Wishlist</h1>
+
+<% if @favorites.empty? %>
+
+    <p>Your wishlist is empty.</p>
+
+<% else %>
+
+    <% @favorites.each do |favorite| %>
+
+        <div style="border:1px solid gray;
+                    padding:10px;
+                    margin:10px;">
+
+            <h3>
+                <%= link_to favorite.product.name,
+                            favorite.product %>
+            </h3>
+
+            <p>
+                $<%= favorite.product.price %>
+            </p>
+
+            <%= button_to "Remove",
+                          favorite_path(favorite),
+                          method: :delete,
+                          data: {
+                            turbo_confirm:
+                              "Remove from wishlist?"
+                          } %>
+
+        </div>
+
+    <% end %>
+
+<% end %>
